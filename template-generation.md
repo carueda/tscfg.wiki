@@ -1,5 +1,7 @@
 ## template generation
 
+> Note: this feature was removed in v0.5.0 as part of a general rewrite. Want it back? Add a reaction/comment to issue #6.
+
 Configuration templates are often a means to provide end users with a description of 
 the properties that should be set (or that could be overwritten) 
 for the proper operation of an application or library. 
