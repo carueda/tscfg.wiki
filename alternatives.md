@@ -23,6 +23,15 @@ discussion/exploration.
 If there's anything mistakenly stated about any of the wrappers below,
 do please let me know and I will do a correction asap!
 
+- [static-config](https://github.com/Krever/static-config)
+    - very interesting approach (in combination with the [sourcecode](https://github.com/lihaoyi/sourcecode))
+    - "it is important to fail early...": yes, tscfg does that;
+    - "... and to avoid throwing exceptions": currently tscfg does throw exception, 
+      but could be changed to address this if really desired.
+        
+- [config-annotation](https://github.com/zhongl/config-annotation)
+    - looks very interesting
+
 - [Typesafe Config Guice](https://github.com/racc/typesafeconfig-guice)
     - Follows "JavaBean conventions;" 
       in other words, it deals with mutable objects.
@@ -50,16 +59,7 @@ do please let me know and I will do a correction asap!
   [ScalaConfig](https://github.com/andr83/scalaconfig)<br>
     - No checks at compile time.
 
-- [static-config](https://github.com/Krever/static-config)
-    - "it is important to fail early...": yes, tscfg does that;
-    - "... and to avoid throwing exceptions": currently tscfg does throw exception, 
-      but could be changed to address this if really desired.
-    - the [sourcecode](https://github.com/lihaoyi/sourcecode)-based approach 
-      looks interesting.
-        
 - [Cedi Config](https://github.com/ccadllc/cedi-config)
     - More dependencies (besides Typesafe Config)
     - seems too much for the goal at hand?
 
-- [config-annotation](https://github.com/zhongl/config-annotation)
-    - looks interesting
