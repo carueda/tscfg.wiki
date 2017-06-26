@@ -54,9 +54,6 @@ do please let me know and I will do a correction asap!
     - "it is important to fail early...": yes, tscfg does that;
     - "... and to avoid throwing exceptions": currently tscfg does throw exception, 
       but could be changed to address this if really desired.
-    - ["No boilerplate left!"](http://w.pitula.me/2016/static-config/): 
-      hmm, really? although not as much, the definition of `SConfigExample` still
-      seems like boilerplate to me.
     - the [sourcecode](https://github.com/lihaoyi/sourcecode)-based approach 
       looks interesting.
         
