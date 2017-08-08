@@ -28,6 +28,10 @@ do please let me know and I will do a correction asap!
     - "it is important to fail early...": yes, tscfg does that;
     - "... and to avoid throwing exceptions": currently tscfg does throw exception, 
       but could be changed to address this if really desired.
+
+    **EDIT 2017-07-21**: I did some experimentation to extend this approach: https://github.com/carueda/stscfg
+
+    **EDIT 2017-08-07**: During the process I ended up focusing on a [Scalameta](http://scalameta.org/)-based implementation from scratch: **https://github.com/carueda/cfg**. Check it out!
         
 - [config-annotation](https://github.com/zhongl/config-annotation)
     - looks very interesting
