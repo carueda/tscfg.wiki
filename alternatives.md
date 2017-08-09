@@ -1,7 +1,7 @@
 **How does tscfg compare to possible alternatives?**
 
 > **NOTE**: 
-> Very preliminary notes.
+> Preliminary notes.
 > No really careful investigation has been done.
 > If you are already using tscfg and did some sort of assessment for your choice, 
 > we would certainly welcome your input!
@@ -24,7 +24,7 @@ If there's anything mistakenly stated about any of the wrappers below,
 do please let me know and I will do a correction asap!
 
 - [static-config](https://github.com/Krever/static-config)
-    - very interesting approach (in combination with the [sourcecode](https://github.com/lihaoyi/sourcecode))
+    - very interesting approach (in combination with [sourcecode](https://github.com/lihaoyi/sourcecode))
     - "it is important to fail early...": yes, tscfg does that;
     - "... and to avoid throwing exceptions": currently tscfg does throw exception, 
       but could be changed to address this if really desired.
