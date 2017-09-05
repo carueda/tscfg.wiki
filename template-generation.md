@@ -1,7 +1,5 @@
 ## template generation
 
-> Note: this feature was removed in v0.5.0 as part of a general rewrite. Want it back? Add a reaction/comment to issue #6.
-
 Configuration templates are often a means to provide end users with a description of 
 the properties that should be set (or that could be overwritten) 
 for the proper operation of an application or library. 
@@ -16,51 +14,90 @@ does not have to manually create/edit such templates.
 For example, from the configuration spec:
 
 ```properties
-# Some description of the endpoint section
-#@optional
+#! Comments starting with #! are not transferred to template.
+# Description of the required endpoint section.
 endpoint {
   # The path associated with the endpoint.
   # For example, "/home/foo/bar"
+  #@envvar ENDPOINT_PATH
   path = "string"
 
-  # Port where the endpoint service is running
+  # Port for the endpoint service.
+  #@envvar ENDPOINT_PORT
   port = "int | 8080"
 
-  # Email to send notifications to. If missing, no emails are sent.
-  email = "string?"
+  # Configuration for notifications
+  notifications {
+    # Emails to send notifications to.
+    emails = [ {
+      email: string
 
-  # Link in emails
-  link = "string | http://example.net"
+      name: "string?"
+    } ]
+  }
 
-  value = 3.14
+  # Some optional stuff.
+  #@optional
+  stuff {
+    # Coeficient matrix
+    coefs: [[double]]
+
+    #@sysprop endpoint.port
+    port2: int
+  }
 }
 ```
 
-the generated template (with the `--tpl all` option) will look like:
+the generated template (with the `--tpl <filename>` option) will look like:
 
 ```properties
-# endpoint: Optional section.
-# Some description of the endpoint section
+## 'endpoint': required section.
+## Description of the required endpoint section.
 endpoint {
-
-  # email: Optional string.
-  # Email to send notifications to. If missing, no emails are sent.
-  #email =
-
-  # link: Optional string. Default value "http://example.net".
-  # Link in emails
-  link = "http://example.net"
-
-  # path: Required string.
-  # The path associated with the endpoint.
-  # For example, "/home/foo/bar"
-  path =
-
-  # port: Optional int. Default value 8080.
-  # Port where the endpoint service is running
-  port = 8080
-
-  # value: Optional double. Default value 3.14.
-  value = 3.14
+  ## 'notifications': required section.
+  ## Configuration for notifications
+  notifications {
+    ## 'emails': required list of object.
+    ## Emails to send notifications to.
+    emails = [{
+      ## 'email': required string.
+      email = ?
+      
+      ## 'name': optional string.
+      #name = ?
+    }, ...]
+  }
+  
+  ## 'path': required string.
+  ## The path associated with the endpoint.
+  ## For example, "/home/foo/bar"
+  path = ?
+  path = ${?ENDPOINT_PATH}
+  
+  ## 'port': optional integer. Default: 8080.
+  ## Port for the endpoint service.
+  #port = ?
+  port = ${?ENDPOINT_PORT}
+  
+  ## 'stuff': optional section.
+  ## Some optional stuff.
+  #stuff {
+  #  ## 'coefs': required list of list of double.
+  #  ## Coeficient matrix
+  #  coefs = [[double, ...], ...]
+  #  
+  #  ## 'port2': required integer.
+  #  port2 = ?
+  #  port2 = ${endpoint.port}
+  #}
 }
 ```
+
+**Note:**
+
+- Comments starting with `#!` are not transferred to the template.
+- The `#@sysprop` annotation allows to indicate the name of the system property
+  that can be used to provide the value for the entry.
+- The `#@envvar` annotation allows to indicate the name of the environment variable
+  that can be used to provide the value for the entry.
+- Optional values/sections are commented out.
