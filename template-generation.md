@@ -31,7 +31,6 @@ endpoint {
     # Emails to send notifications to.
     emails = [ {
       email: string
-
       name: "string?"
     } ]
   }
@@ -39,7 +38,7 @@ endpoint {
   # Some optional stuff.
   #@optional
   stuff {
-    # Coeficient matrix
+    # Coefficient matrix
     coefs: [[double]]
 
     #@sysprop endpoint.port
@@ -83,7 +82,7 @@ endpoint {
   ## Some optional stuff.
   #stuff {
   #  ## 'coefs': required list of list of double.
-  #  ## Coeficient matrix
+  #  ## Coefficient matrix
   #  coefs = [[double, ...], ...]
   #  
   #  ## 'port2': required integer.
